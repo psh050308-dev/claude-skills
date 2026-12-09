@@ -1,0 +1,7 @@
+{
+  "name": "my-design-skills",
+  "owner": { "name": "psh050308-dev" },
+  "plugins": [
+    { "name": "my-design-skills", "source": "./", "description": "Design and motion agent skills bundle" }
+  ]
+}

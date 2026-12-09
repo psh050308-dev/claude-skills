@@ -1,0 +1,7 @@
+{
+  "name": "my-design-skills",
+  "version": "0.1.0",
+  "description": "A personal bundle of design and motion agent skills (GSAP, diagrams, Three.js scroll worlds, Refactoring UI, motion design, slides, shaders, Craftwork), each kept under its original MIT license.",
+  "skills": "./skills/",
+  "license": "MIT"
+}
