@@ -36,8 +36,22 @@ If the request is ambiguous, default to **B** for creative work and **A** for fi
 Write the request to a file in the scratchpad (never in the project), then run this with the Bash tool (on Windows it is Git Bash, not PowerShell):
 
 ```bash
-agy -p "$(cat "$REQ_FILE")" --output-format json --print-timeout 300s 2>&1
+agy -p "$(cat "$REQ_FILE")" --model gemini-4-neon-<level> --output-format json --print-timeout 300s 2>&1
 ```
+
+**Model:** always Gemini 4 Neon (the user's choice). Pick `<level>` per call:
+
+| Task | Level |
+|---|---|
+| Quick, simple asks: names, short copy, yes/no checks | `low` |
+| Most drafts, split-work parts, ordinary research | `medium` |
+| Reviews (A) and debates (E), plus long or tricky material | `high` |
+| High-stakes decisions or hard code/logic reviews, only when quota allows | `xhigh` |
+
+Then cap the level by quota. Run `agy usage` once at the start of a session that will call Gemini more than once, and read the `Gemini Models` rows:
+- Both limits **≥ 50%**: use the level from the table.
+- Either limit **20–49%**: go one level lower (no `xhigh`).
+- Either limit **< 20%**: use `low` only, and tell the user how much quota is left and when it resets.
 
 - The JSON has `response` and `conversation_id`. Keep the `conversation_id`.
 - **Follow-up turns in the same thread:** add `--conversation <conversation_id>`. Gemini then remembers the earlier turns, so send only what's new. Use a new conversation for unrelated work.
