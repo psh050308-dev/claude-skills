@@ -1,6 +1,6 @@
 ---
 name: gemini-review
-description: Get a second opinion from Google Gemini (via the Gemini CLI) on something Claude wrote — code, a plan, a doc, a post — then fold the valid points back in. Use when the user says "제미나이 의견도 물어봐줘", "제미나이한테 검토받아줘", "ask Gemini", "get a second opinion", "cross-check with Gemini", or wants another AI to review Claude's output.
+description: Get a second opinion from Google Gemini (via the Antigravity CLI `agy`, which replaced Gemini CLI for personal Google accounts) on something Claude wrote — code, a plan, a doc, a post — then fold the valid points back in. Use when the user says "제미나이 의견도 물어봐줘", "제미나이한테 검토받아줘", "ask Gemini", "get a second opinion", "cross-check with Gemini", or wants another AI to review Claude's output.
 ---
 
 # Gemini Review — Claude writes, Gemini checks, Claude fixes
@@ -10,11 +10,14 @@ One loop: **Claude drafts → Gemini finds gaps → Claude judges and fixes.** N
 ## 0. Preflight
 
 ```bash
-gemini --version
+agy --version
 ```
 
-- Not found → tell the user to run `! npm install -g @google/gemini-cli`, then stop.
-- First run / auth error → tell the user to run `! gemini` once and sign in with their Google account (free tier), then retry. Never ask for or handle their credentials or API key yourself.
+Gemini CLI (`gemini`) no longer accepts personal Google sign-in (free / AI Pro / Ultra) since 2026-06-18 — use Antigravity CLI `agy` instead.
+
+- Not found → install with `winget install --id Google.AntigravityCLI -e` (new shells pick up PATH; in the current shell refresh `$env:Path`), then retry.
+- Auth error → the sign-in is interactive and hangs inside Claude Code's `!`. Tell the user to open a separate PowerShell window, run `agy`, and sign in with their Google account, then retry. Never ask for or handle their credentials or API key yourself.
+- Never run bare `agy`, `agy help` or `agy version` from a tool call — they open the TUI and hang. Use `--version` / `--help`.
 
 ## 1. Build the review request
 
@@ -29,10 +32,10 @@ Strip secrets (API keys, tokens, .env values, personal data) before sending — 
 ## 2. Ask Gemini (non-interactive)
 
 ```bash
-gemini -p "$(cat "$REQ_FILE")" 2>&1
+agy -p "$(cat "$REQ_FILE")" --print-timeout 300s 2>&1
 ```
 
-For files Gemini should read itself from the current directory, you can reference them with `@path` inside the prompt. Use a timeout of ~5 minutes. If it fails with a quota/rate error, report it and stop — don't loop.
+Print mode can't confirm tool calls (they get auto-denied), so paste everything Gemini needs into the request instead of asking it to read files. Don't add `--dangerously-skip-permissions`. Use a timeout of ~5 minutes. If it fails with a quota/rate error, report it and stop — don't loop.
 
 ## 3. Judge, don't obey
 
