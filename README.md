@@ -35,5 +35,6 @@ Every skill here is copied unchanged from its original repository and stays unde
 | emil-design-eng | [emilkowalski/skill](https://github.com/emilkowalski/skill) (MIT) |
 | frontend-design | [anthropics/claude-code](https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design) (Apache-2.0) |
 | web-design-guidelines | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT, per its README) |
+| gemini-review | original (written for this repo) |
 
 To pick up upstream changes, reinstall from the source repository and copy the skill folder here again.
