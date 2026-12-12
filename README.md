@@ -13,7 +13,7 @@ In Claude Code:
 
 ## Skills and their sources
 
-Every skill here is copied unchanged from its original repository and stays under that repository's MIT license (see `LICENSES/`). All credit goes to the original authors.
+Every skill here is copied unchanged from its original repository and stays under that repository's own license (MIT or Apache-2.0) (see `LICENSES/`). All credit goes to the original authors.
 
 | Skill | Source |
 | --- | --- |
@@ -26,5 +26,14 @@ Every skill here is copied unchanged from its original repository and stays unde
 | shader-dev | [MiniMax-AI/skills](https://github.com/MiniMax-AI/skills) |
 | craftwork-design | [craftwork-design/skills](https://github.com/craftwork-design/skills) |
 | brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans, finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers, verification-before-completion, writing-plans, writing-skills | [obra/superpowers](https://github.com/obra/superpowers) v7.1.0 |
+| agent-reach | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) (MIT) |
+| impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) |
+| hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (MIT) |
+| ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT) |
+| graphify | [safishamsi/graphify](https://github.com/safishamsi/graphify) (Apache-2.0, NOTICE included) |
+| ui-ux-pro-max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) |
+| emil-design-eng | [emilkowalski/skill](https://github.com/emilkowalski/skill) (MIT) |
+| frontend-design | [anthropics/claude-code](https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design) (Apache-2.0) |
+| web-design-guidelines | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT, per its README) |
 
 To pick up upstream changes, reinstall from the source repository and copy the skill folder here again.

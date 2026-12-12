@@ -1,0 +1,7 @@
+vercel-labs/agent-skills has no LICENSE file; its README states:
+
+## License
+
+MIT
+
+Source: https://github.com/vercel-labs/agent-skills
