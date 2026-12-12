@@ -25,5 +25,6 @@ Every skill here is copied unchanged from its original repository and stays unde
 | frontend-slides | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) (the duplicate plugin copy inside it is left out) |
 | shader-dev | [MiniMax-AI/skills](https://github.com/MiniMax-AI/skills) |
 | craftwork-design | [craftwork-design/skills](https://github.com/craftwork-design/skills) |
+| brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans, finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers, verification-before-completion, writing-plans, writing-skills | [obra/superpowers](https://github.com/obra/superpowers) v7.1.0 |
 
 To pick up upstream changes, reinstall from the source repository and copy the skill folder here again.
