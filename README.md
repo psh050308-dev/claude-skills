@@ -38,3 +38,7 @@ Every skill here is copied unchanged from its original repository and stays unde
 | gemini-review | original (written for this repo) |
 
 To pick up upstream changes, reinstall from the source repository and copy the skill folder here again.
+| grill-me, grilling | [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). grill-me only calls grilling, so both are included |
+| ui-taste | [uizze.sh](https://uizze.sh/.well-known/skills/index.json) v0.3.0 (Apache-2.0, NOTICE included; adapted from impeccable) |
+| humanizer | [ClawHub: biostartechnology/humanizer](https://clawhub.ai/biostartechnology/skills/humanizer) v1.0.0 (no license file shipped) |
+| skill-vetter | [ClawHub: spclaudehome/skill-vetter](https://clawhub.ai/spclaudehome/skills/skill-vetter) v1.0.0 (no license file shipped) |
