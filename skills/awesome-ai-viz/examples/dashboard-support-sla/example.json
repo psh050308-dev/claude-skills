@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-support-sla",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "쇼핑몰 고객센터 주간 SLA 대시보드",
+  "en": "E-commerce support weekly SLA dashboard",
+  "oneLiner": "가상 쇼핑몰 고객센터의 한 주 SLA를 보는 흑백 실무 화면. 결론 제목, 기준·갱신 시각, 드롭다운 필터 6개, 첫 응답·해결 준수율과 목표·차이·위반 건 숫자 줄 아래 12주 준수율 추이와 목표선, 접수 요일별 첫 응답 위반, 등급·채널별 준수율 점 그림, 초과 시간 긴 순 위반 건 표를 둠.",
+  "theme": "mono",
+  "uses": {
+    "pieces": [],
+    "layouts": [],
+    "recipes": []
+  }
+}

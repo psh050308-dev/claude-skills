@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-ops-scorecard",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "물류 운영 주간 성적표 대시보드",
+  "en": "Logistics operations weekly scorecard dashboard",
+  "oneLiner": "가상 물류회사 물류운영팀이 매주 보는 흑백 성적표. 머리에 기준 기간·갱신 시각과 드롭다운 필터 6개, OTIF·OT·IF·출고·실패·리드타임 지표 줄, 4주 일별 출고와 OTIF 목표 대비 차이, 운송사별 OTIF, 노선별 실적·목표·차이 표, 실패 사유를 한 화면에 둠. 그림은 조각 대신 파일 안 SVG로 그림.",
+  "theme": "fintech",
+  "uses": {
+    "pieces": [],
+    "layouts": [],
+    "recipes": []
+  }
+}

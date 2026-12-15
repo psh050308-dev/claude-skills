@@ -1,0 +1,411 @@
+[
+  {
+    "slug": "dashboard-finance-budget",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "제조사 재무팀 월 예산 집행 대시보드",
+    "en": "Manufacturer finance team monthly budget execution dashboard",
+    "oneLiner": "가상 자동차 부품 제조사 재무팀의 11월 비용 예산 통제 화면. 머리에 결론 제목, 갱신 시각·원장 마감·예산 버전·통화 단위, 드롭다운 필터 6개를 두고, 당월·누계·연간 숫자 줄(실적·예산·차이·집행률), 월별 실적 채움과 예산 윤곽과 12월 전망 빗금 막대 아래 같은 x축 차이 막대, 계정별 누계 차이 다리 그림, 비용센터 7곳의 당월·누계·연간 실무 표를 흑백으로 놓음. 예산 초과는 검정 채움과 +, 예산 이내는 회색과 −. ?theme=blue 면 당월 실적 막대 1곳만 블루.",
+    "theme": "mono",
+    "uses": {
+      "pieces": [],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/dashboard-finance-budget/index.html",
+      "thumb": "examples/dashboard-finance-budget/thumb.png"
+    }
+  },
+  {
+    "slug": "dashboard-marketing-channels",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "구독 앱 마케팅팀 월간 유입·전환 대시보드",
+    "en": "Subscription app marketing monthly acquisition dashboard",
+    "oneLiner": "가상 구독 앱 마케팅팀의 2026년 11월 채널 성과 화면. 머리에 결론 제목, 기준 기간·데이터 기준·갱신 시각·귀속 기준, 드롭다운 필터 6개를 두고, 광고비에서 설치·가입·체험·유료 구독·CAC까지 단계 순 숫자 줄(예산·목표·전월·작년 대비), 전체와 채널 5개의 월 CAC 작은 그림 여러 개(한 축척, 목표 점선, 작년 눈금), 광고비 몫 대 유료 고객 몫 기울기 그림, 채널별 광고비·유입·전환·CAC 실무 표를 흑백으로 놓음. 목표 초과와 몫 손실은 검정·▲, 나머지는 회색. ?theme=blue 면 숏폼 광고 선 1곳만 블루.",
+    "theme": "mono",
+    "uses": {
+      "pieces": [],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/dashboard-marketing-channels/index.html",
+      "thumb": "examples/dashboard-marketing-channels/thumb.png"
+    }
+  },
+  {
+    "slug": "dashboard-ops-scorecard",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "물류 운영 주간 성적표 대시보드",
+    "en": "Logistics operations weekly scorecard dashboard",
+    "oneLiner": "가상 물류회사 물류운영팀이 매주 보는 흑백 성적표. 머리에 기준 기간·갱신 시각과 드롭다운 필터 6개, OTIF·OT·IF·출고·실패·리드타임 지표 줄, 4주 일별 출고와 OTIF 목표 대비 차이, 운송사별 OTIF, 노선별 실적·목표·차이 표, 실패 사유를 한 화면에 둠. 그림은 조각 대신 파일 안 SVG로 그림.",
+    "theme": "fintech",
+    "uses": {
+      "pieces": [],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/dashboard-ops-scorecard/index.html",
+      "thumb": "examples/dashboard-ops-scorecard/thumb.png"
+    }
+  },
+  {
+    "slug": "dashboard-people-hr",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "인사팀 분기 인력 현황 대시보드",
+    "en": "People team quarterly workforce dashboard",
+    "oneLiner": "가상 IT 회사 인사팀이 분기마다 보는 흑백 인력 화면. 머리에 결론 제목, 기준 기간·인원 기준·갱신 시각과 드롭다운 필터 6개를 두고, 연환산 이직률·퇴사·1-3년차 퇴사·입사·재직·채용 소요일 지표 줄, 24개월 월별 입사(위)·퇴사(아래) 막대와 같은 x축의 분기 연환산 이직률·목표 점선, 근속 구간별 퇴사 비중 막대와 재직 비중 눈금, 팀 10곳의 인원 변동·이직률 목표 대비 차이·퇴사 근속 표, 팀별 입사 채움 막대와 채용 계획 윤곽을 한 화면에 놓음. 목표 초과와 계획 미달은 검정 채움과 ▲▼. ?theme=blue 면 이직률 지표 칸 1곳만 블루. 그림은 조각 대신 파일 안 SVG.",
+    "theme": "mono",
+    "uses": {
+      "pieces": [],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/dashboard-people-hr/index.html",
+      "thumb": "examples/dashboard-people-hr/thumb.png"
+    }
+  },
+  {
+    "slug": "dashboard-sales-pipeline",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "B2B 소프트웨어 영업팀 분기 대시보드",
+    "en": "B2B software sales team quarterly dashboard",
+    "oneLiner": "가상 B2B 소프트웨어 회사 영업본부의 4분기 파이프라인 리뷰 화면, 12월 14일 기준. 머리에 결론 제목, CRM 기준 시각·갱신·남은 일수와 드롭다운 필터 6개를 두고, 분기 목표 대비 계약 완료 채움·확정 예상 빗금·가능 윤곽·목표 눈금 막대와 커버리지·계약 건수·성사율·영업 주기 숫자 줄, 영업팀 5곳의 목표·완료·확정·예측·차이 실무 표(칸 안 같은 막대), 단계별 전환율 대 지난 4개 분기 평균 눈금, 주별 계약 완료와 남은 3주 마감 예정 막대와 목표까지 필요한 주당 금액 점선, 12월 마감 예정 기회 14건 표(연기 횟수·단계 체류일)를 흑백으로 놓음. 미달은 검정 채움·굵은 글씨·▼. ?theme=blue 면 예측 차이 숫자 1곳만 블루.",
+    "theme": "mono",
+    "uses": {
+      "pieces": [],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/dashboard-sales-pipeline/index.html",
+      "thumb": "examples/dashboard-sales-pipeline/thumb.png"
+    }
+  },
+  {
+    "slug": "dashboard-support-queue",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "고객지원 일일 대기열과 처리량 대시보드",
+    "en": "Support queue daily dashboard",
+    "oneLiner": "가상 구독 서비스 회사 고객지원팀이 하루 마감에 보는 흑백 대기열 화면. 머리에 결론 제목, 기준 시간·갱신 시각·비교일과 드롭다운 필터 6개, 미결·접수·처리·첫 응답 대기·첫 응답 전 대기·시간당 처리 지표 줄을 두고, 시간대별 접수·처리 막대 아래 같은 x축으로 시간대 끝 미결 막대와 전주 같은 요일 선, 첫 응답 대기 시간 분포(중앙값·P90 기준선, 전주 선), 상담원 12명의 시간당 처리 실적·목표·차이 표, 문의 분류·접수 경로별 이월·접수·처리·미결 표와 미결 경과 시간 막대를 한 화면에 놓음. 미결이 늘어난 시간대와 목표 미달은 검정 채움과 ▼. ?theme=blue 면 미결이 늘어난 시간대 막대만 블루. 그림은 조각 대신 파일 안 SVG.",
+    "theme": "mono",
+    "uses": {
+      "pieces": [],
+      "recipes": [],
+      "layouts": []
+    },
+    "files": {
+      "html": "examples/dashboard-support-queue/index.html",
+      "thumb": "examples/dashboard-support-queue/thumb.png"
+    }
+  },
+  {
+    "slug": "dashboard-support-sla",
+    "kind": "dashboard",
+    "route": "dashboard",
+    "ko": "쇼핑몰 고객센터 주간 SLA 대시보드",
+    "en": "E-commerce support weekly SLA dashboard",
+    "oneLiner": "가상 쇼핑몰 고객센터의 한 주 SLA를 보는 흑백 실무 화면. 결론 제목, 기준·갱신 시각, 드롭다운 필터 6개, 첫 응답·해결 준수율과 목표·차이·위반 건 숫자 줄 아래 12주 준수율 추이와 목표선, 접수 요일별 첫 응답 위반, 등급·채널별 준수율 점 그림, 초과 시간 긴 순 위반 건 표를 둠.",
+    "theme": "mono",
+    "uses": {
+      "pieces": [],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/dashboard-support-sla/index.html",
+      "thumb": "examples/dashboard-support-sla/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-analysis",
+    "kind": "deck",
+    "route": "analysis",
+    "ko": "분석 보고서 덱: 배달 앱 첫 주문 고객의 재주문 이탈 원인",
+    "en": "Analysis deck: why first-order customers of a delivery app do not reorder",
+    "oneLiner": "가상 배달 앱의 9월 첫 주문 고객 48,000명을 발견, 분포, 관계, 원인, 묶음 비교, 방법 주석 6장으로 따라가 첫 주문 지연과 배차 대기가 재주문 이탈을 가른다는 결론을 근거와 함께 보이는 보도 그래픽 톤 덱.",
+    "theme": "news",
+    "uses": {
+      "pieces": [
+        "kpi-card-hero",
+        "histogram-threshold-tail",
+        "scatter-trend-outliers",
+        "process-steps-linear",
+        "bar-single-accent",
+        "timeline-intervals"
+      ],
+      "layouts": [
+        "hero-left-note-right"
+      ],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-analysis/index.html",
+      "thumb": "examples/deck-analysis/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-exec-report",
+    "kind": "deck",
+    "route": "exec-report",
+    "ko": "임원 실적 보고 덱: 가상 구독 서비스 2026년 3분기",
+    "en": "Executive results deck: subscription service Q3",
+    "oneLiner": "가상 구독 서비스의 3분기 실적을 표지, 핵심 지표, 매출, 구독자, 목표 대비, 해지 원인, 결정 요청 7장으로 이은 임원 보고 덱. 모든 장이 같은 판(결론 제목, 지표·단위 부제, 왼쪽 조각 1개, 오른쪽 근거 글, 각주와 쪽 표기)이고 숫자는 데이터 블록 한 곳에서 계산해 장끼리 맞춤.",
+    "theme": "fintech",
+    "uses": {
+      "pieces": [
+        "bar-columns-period",
+        "spark-table-metrics",
+        "bar-stacked-periods",
+        "bar-progress-to-target",
+        "pareto-cumulative",
+        "compare-numbers-board"
+      ],
+      "layouts": [
+        "hero-left-note-right"
+      ],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-exec-report/index.html",
+      "thumb": "examples/deck-exec-report/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-how-it-works",
+    "kind": "deck",
+    "ko": "구조와 과정 설명 덱: 도서관 예약 대출 서비스",
+    "en": "How-it-works deck: library hold service",
+    "oneLiner": "가상 도서관의 예약 대출 서비스를 흐름, 구조, 요청 순서, 담당 넘김, 방식 비교, 도입 일정 순서로 7장에 풀어 처음 듣는 사람이 장마다 한 가지씩 이해하게 한 덱.",
+    "uses": {
+      "pieces": [
+        "flow-steps-loop",
+        "layered-architecture",
+        "sequence-two-lifelines",
+        "swimlane-handoff",
+        "compare-two-columns",
+        "timeline-milestones"
+      ],
+      "layouts": [
+        "big-number-with-proof",
+        "hero-left-note-right",
+        "full-bleed-one",
+        "note-left-hero-right",
+        "hero-top-three-below"
+      ]
+    },
+    "files": {
+      "html": "examples/deck-how-it-works/index.html",
+      "thumb": "examples/deck-how-it-works/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-keynote",
+    "kind": "deck",
+    "route": "keynote",
+    "ko": "연례 행사 기조 발표 덱: 온라인 교육 회사의 한 해",
+    "en": "Keynote deck: an online education company's annual event",
+    "oneLiner": "가상 교육 회사 솔길배움의 연례 행사 기조 발표 7장. 흰 바탕에 노랑·파랑·검정 블록 포스터 조각을 장마다 왼쪽 끝까지 닿는 큰 판으로 세우고, 수료생 표지, 목표 대비, 완주율 전후, 상승 요인, 코치 과정 몫, 과제 제출 전후, 분야별 완주율 순서로 결론 한 줄씩 말하는 덱.",
+    "theme": "d-block",
+    "uses": {
+      "pieces": [
+        "block-cover-number",
+        "block-target-fill",
+        "block-before-after-halves",
+        "block-bars-bleed",
+        "block-share-carveout",
+        "block-period-shift",
+        "block-grouped-poster"
+      ],
+      "layouts": [
+        "hero-left-note-right"
+      ],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-keynote/index.html",
+      "thumb": "examples/deck-keynote/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-lecture",
+    "kind": "deck",
+    "route": "lecture",
+    "ko": "강의 덱: AI 에이전트가 일을 나눠 처리하는 방식",
+    "en": "Lecture deck: how AI agents split and share work",
+    "oneLiner": "처음 배우는 직장인을 위한 한 회차 강의 덱. 가상 쇼핑몰 고객 메일 180건 사례 하나로 질문, 에이전트 구조, 나누고 모으는 과정, 혼자와 나눔 비교, 한 갈래 따라가기, 나눌지 정하는 질문 순서를 7장에 풂.",
+    "theme": "news",
+    "uses": {
+      "pieces": [
+        "orchestrator-three-lines",
+        "unit-queue-dots",
+        "hub-ring-roles",
+        "fanout-return-ledger",
+        "compare-two-conditions-score",
+        "unit-tokens-routing",
+        "decision-diamond-flow"
+      ],
+      "layouts": [
+        "hero-left-note-right"
+      ],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-lecture/index.html",
+      "thumb": "examples/deck-lecture/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-pitch",
+    "kind": "deck",
+    "route": "pitch",
+    "ko": "사업 소개 덱: 물류 최적화 스타트업 시리즈 A",
+    "en": "Pitch deck: logistics optimization startup, Series A",
+    "oneLiner": "가상 물류 최적화 스타트업 루트폴드의 투자자용 소개 7장. 표지, 한 숫자, 시장, 작동 방식, 성장 추이, 일정, 요청 순서로 장마다 조각 하나가 주인공이고 같은 제목·각주·쪽 자리를 지키는 발광 다크 덱.",
+    "theme": "glow",
+    "slides": [
+      {
+        "n": 1,
+        "slide": "cover",
+        "pieces": [
+          "bar-stacked-periods"
+        ]
+      },
+      {
+        "n": 2,
+        "slide": "one-number",
+        "pieces": [
+          "kpi-card-hero",
+          "segmented-share-bar"
+        ]
+      },
+      {
+        "n": 3,
+        "slide": "market",
+        "pieces": [
+          "marimekko-two-ratios"
+        ]
+      },
+      {
+        "n": 4,
+        "slide": "how-it-works",
+        "pieces": [
+          "before-after-steps"
+        ]
+      },
+      {
+        "n": 5,
+        "slide": "traction",
+        "pieces": [
+          "bar-columns-period"
+        ]
+      },
+      {
+        "n": 6,
+        "slide": "plan",
+        "pieces": [
+          "timeline-intervals"
+        ]
+      },
+      {
+        "n": 7,
+        "slide": "ask",
+        "pieces": [
+          "pie-few-parts"
+        ]
+      }
+    ],
+    "uses": {
+      "pieces": [
+        "bar-stacked-periods",
+        "kpi-card-hero",
+        "segmented-share-bar",
+        "marimekko-two-ratios",
+        "before-after-steps",
+        "bar-columns-period",
+        "timeline-intervals",
+        "pie-few-parts"
+      ],
+      "layouts": [],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-pitch/index.html",
+      "thumb": "examples/deck-pitch/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-project",
+    "kind": "deck",
+    "route": "project",
+    "ko": "프로젝트 중간 보고 덱: 사내 통합 데이터 플랫폼 1단계",
+    "en": "Project status deck: in-house data platform, phase 1 midpoint",
+    "oneLiner": "가상 핀테크 회사의 통합 데이터 플랫폼 1단계 15주차 중간 보고를 요약, 범위, 일정, 담당 넘김, 진척, 위험, 결정 요청 7장으로 풀어 늦은 과제 하나에서 대안 승인 요청까지 한 줄로 잇는 덱. 판 1벌(왼쪽 그림 판, 오른쪽 근거 3줄)에 장마다 조각 1개가 주인공이고, 모든 수치는 데이터 블록 한 곳에서 계산해 장끼리 맞춤.",
+    "theme": "fintech",
+    "slides": [
+      "cover",
+      "scope-structure",
+      "plan",
+      "handoff",
+      "status",
+      "risk",
+      "decide"
+    ],
+    "uses": {
+      "pieces": [
+        "line-actual-vs-plan",
+        "sunburst-levels",
+        "timeline-intervals",
+        "kanban-board",
+        "gantt-today-progress",
+        "heatmap-category-matrix",
+        "compare-weighted-scores"
+      ],
+      "layouts": [
+        "hero-left-note-right"
+      ],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-project/index.html",
+      "thumb": "examples/deck-project/thumb.png"
+    }
+  },
+  {
+    "slug": "deck-proposal",
+    "kind": "deck",
+    "route": "proposal",
+    "ko": "제안 덱: 유통사 문의 응대 자동화",
+    "en": "Proposal deck: customer inquiry automation for a retailer",
+    "oneLiner": "가상 컨설팅사가 가상 생활용품 유통사에 배송 조회와 주문 변경 문의를 자동 응답으로 넘기자고 제안하는 7장 덱. 표지, 문제, 전후 비교, 작동 방식, 일정, 근거 사례, 결정 요청 순서로 장마다 그림 1개와 결론 1줄을 둠.",
+    "theme": "fintech",
+    "uses": {
+      "pieces": [
+        "block-split-two",
+        "histogram-threshold-tail",
+        "before-after-steps",
+        "architecture-components",
+        "timeline-intervals",
+        "bar-columns-period",
+        "compare-weighted-scores"
+      ],
+      "layouts": [
+        "note-left-hero-right",
+        "hero-left-note-right"
+      ],
+      "recipes": []
+    },
+    "files": {
+      "html": "examples/deck-proposal/index.html",
+      "thumb": "examples/deck-proposal/thumb.png"
+    }
+  }
+]

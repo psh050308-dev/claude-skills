@@ -1,0 +1,35 @@
+{
+  "slug": "block-grouped-poster",
+  "id": "P026",
+  "ko": "뒤집힌 한 범주의 격차를 숫자로 세운 두 계열 가로 막대 면",
+  "en": "Editorial grouped bars with reversal gap figure",
+  "kind": "묶은 막대",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조",
+    "직접 라벨",
+    "기준선"
+  ],
+  "shape": "category-series",
+  "domain": "product",
+  "focus_device": "왼쪽 단의 격차 숫자와 초점 범주의 채운 막대, 첫째 계열 끝을 내린 점선",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,series:[2개],categories:[{label,values:[첫째 계열,둘째 계열]}] 2~4개} · 양수. 둘째 계열이 가장 크게 앞선 범주의 격차를 숫자로",
+  "oneLiner": "범주마다 두 계열을 0 기준선에서 뻗은 가로 막대 두 줄로 그리고, 둘째 계열이 앞선 범주의 격차를 왼쪽 단 숫자로 세운다.",
+  "useWhen": "범주 2~4개에서 두 계열을 견주고 순위가 뒤집힌 한 곳의 격차를 결론으로 세울 때",
+  "avoid": "범주가 5개 이상이거나 계열이 3개 이상이면 bar-grouped-series 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교",
+  "themes": []
+}

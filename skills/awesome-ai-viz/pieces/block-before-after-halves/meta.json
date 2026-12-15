@@ -1,0 +1,36 @@
+{
+  "slug": "block-before-after-halves",
+  "id": "P148",
+  "ko": "좌우 대칭 전후 숫자와 같은 축 위 두 막대",
+  "en": "Symmetric before-after figures on a shared axis",
+  "kind": "전후 비교(before/after)",
+  "answers": [
+    "비교",
+    "편차"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조",
+    "주석",
+    "채움과 윤곽"
+  ],
+  "shape": "two-points",
+  "domain": "customer",
+  "focus_device": "오른쪽 단의 후 숫자와 채운 후 막대, 전 값까지 이어지는 차이 치수선",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,before:{label,caption?,value},after:{label,caption?,value}} · 값 2개. 차이와 배수는 조각이 계산",
+  "oneLiner": "전과 후 숫자를 1~6단과 7~12단에 대칭으로 세우고 아래 같은 축 위 두 막대에 차이 치수선과 감소 폭을 표시한다.",
+  "useWhen": "한 지표가 바뀐 전과 후 두 값만으로 결론이 날 때",
+  "avoid": "화면 실물의 전후를 보여 주려면 before-after-split, 값이 3개 이상이면 막대 조각 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교,편차",
+  "themes": []
+}

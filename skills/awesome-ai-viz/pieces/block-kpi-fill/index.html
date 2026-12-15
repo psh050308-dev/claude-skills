@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분기 재무 목표 가운데 미달은 영업이익 하나</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root {
+  --bg:#FAFAFA; --ink:#111111; --accent:#111111; --muted:#6B6B6B; --hair:#D9D9D9; --on-accent:#FFFFFF;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "재무 / 분기 목표 달성률",
+  "title": "분기 재무 목표 가운데 미달은 영업이익 하나",
+  "note": "분기 목표 대비 실적. 막대 끝이 달성률, 점선이 목표 100%. 가상 회사 예시 데이터",
+  "chartTitle": "지표별 목표 달성률",
+  "unit": "억원",
+  "rows": [
+    { "label": "매출", "target": 1200, "actual": 1236 },
+    { "label": "매출총이익", "target": 420, "actual": 428 },
+    { "label": "영업이익", "target": 150, "actual": 102 },
+    { "label": "영업현금흐름", "target": 90, "actual": 93 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const fmt = (v, d = 0) => (+v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const pctText = v => (Math.abs(v - Math.round(v)) < .05 ? fmt(Math.round(v)) : fmt(v, 1));
+  const numText = v => fmt(v, Number.isInteger(+v) ? 0 : 1);
+
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function line(x1, y1, x2, y2, color, width = 1, dash) {
+    const a = {x1, y1, x2, y2, stroke:'var(--' + color + ')', 'stroke-width':width, 'shape-rendering':'crispEdges'};
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('line', a);
+  }
+  function box(x, y, wd, ht, fill, stroke) {
+    const a = {x, y, width:Math.max(0, wd), height:Math.max(0, ht), fill:fill ? 'var(--' + fill + ')' : 'none', 'shape-rendering':'crispEdges'};
+    if (stroke) { a.stroke = 'var(--' + stroke + ')'; a['stroke-width'] = 1; }
+    return element('rect', a);
+  }
+  function text(x, y, content, size, weight, color, opt = {}) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (opt.anchor) node.setAttribute('text-anchor', opt.anchor);
+    if (opt.spacing) node.style.letterSpacing = opt.spacing;
+    node.textContent = content;
+    if (opt.max) {
+      const measured = node.getComputedTextLength();
+      if (measured > opt.max) node.setAttribute('font-size', size * opt.max / measured);
+    }
+    return node;
+  }
+  function measure(content, size, weight) {
+    const node = text(0, -999, content, size, weight, 'ink');
+    const width = node.getComputedTextLength();
+    node.remove();
+    return width;
+  }
+  // 어절 단위 줄바꿈, 마지막 줄 고아 어절 방지
+  function wrap(content, size, weight, max) {
+    const words = String(content).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word;
+      if (current && measure(next, size, weight) > max) { lines.push(current); current = word; }
+      else current = next;
+    }
+    if (current) lines.push(current);
+    if (lines.length > 1 && lines[lines.length - 1].split(' ').length === 1) {
+      const prev = lines[lines.length - 2].split(' ');
+      if (prev.length > 1) { lines[lines.length - 1] = prev.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = prev.join(' '); }
+    }
+    return lines;
+  }
+  // 눈금 간격: 최댓값을 n칸 안팎으로 나누는 1·2·2.5·5 계열
+  function niceStep(max, n) {
+    const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    return [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => s >= raw);
+  }
+
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 12단 격자
+    const M = small ? 32 : 64, G = small ? 16 : 24;
+    const colW = (w - 2 * M - 11 * G) / 12;
+    const colX = i => M + i * (colW + G);
+    const span = (a, b) => colX(b) + colW - colX(a);
+    // 글자 크기 3단: 숫자, 제목, 본문
+    const T = small ? 19 : 15;
+    const H2 = small ? 32 : 40;
+
+    let by0, by1;
+    if (!bare) {
+      line(M, small ? 22 : 36, w - M, small ? 22 : 36, 'ink', 2);
+      const kickerY = (small ? 22 : 36) + (small ? 32 : 30);
+      text(M, kickerY, String(data.kicker || '').replace(/\s+/g, ' '), T, 400, 'muted');
+      const lines = wrap(data.title, H2, 800, span(0, small ? 11 : 8));
+      let y = kickerY + (small ? 12 : 14) + H2 * .9;
+      lines.forEach((ln, i) => { text(M, y + i * H2 * 1.28, ln, H2, 800, 'ink', {spacing:'-.03em', max:w - 2 * M}); });
+      y += (lines.length - 1) * H2 * 1.28;
+      by0 = y + (small ? 40 : 58);
+      const footY = h - (small ? 46 : 58);
+      line(M, footY, w - M, footY, 'hair', 1);
+      text(M, footY + (small ? 28 : 30), data.note, T, 400, 'muted', {max:w - 2 * M});
+      by1 = footY - (small ? 24 : 34);
+    } else {
+      by0 = small ? 24 : 40;
+      by1 = h - (small ? 20 : 32);
+    }
+
+    // 숫자 하나: 이름 줄, 숫자, 단위. 숫자는 판 높이의 비율 ratio, 폭 maxW 안에서만 줄임
+    function hero(x, labelY, label, valueText, unit, ratio, maxW) {
+      if (label) text(x, labelY, label, T, 400, 'muted', {max:maxW});
+      let D = Math.min(h * ratio, 220);
+      const unitW = unit ? measure(unit, H2, 400) + H2 * .2 : 0;
+      const valW = measure(valueText, D, 800) * .97;
+      if (valW + unitW > maxW) D = D * (maxW - unitW) / valW;
+      const numY = labelY + (small ? 14 : 18) + D * .74;
+      const num = text(x - D * .04, numY, valueText, D, 800, 'ink', {spacing:'-.04em'});
+      const end = x - D * .04 + num.getComputedTextLength();
+      if (unit) text(end + H2 * .2, numY, unit, H2, 400, 'ink');
+      return {numY, D, right:end + unitW};
+    }
+    // 근거 줄: 마지막 줄 기준선을 baseY에 맞춰 위로 쌓음
+    function evidence(x, baseY, rows, maxW, anchor) {
+      rows.forEach(([s, c], i) => text(x, baseY - (rows.length - 1 - i) * T * 1.6, s, T, 400, c, {max:maxW, anchor}));
+    }
+
+    (() => {
+      const rows = (data.rows || []).filter(r => r && +r.target > 0);
+      const unit = data.unit || '';
+      if (!rows.length) return;
+      rows.forEach(r => { r.rate = 100 * r.actual / r.target; });
+      let fi = 0;
+      rows.forEach((r, i) => { if (r.rate < rows[fi].rate) fi = i; });
+      const f = rows[fi];
+      const metCount = rows.filter((r, i) => i !== fi && r.rate >= 100).length;
+      
+      // 왼쪽 단: 숫자
+      const labelY = by0 + T * .8;
+      const leftW = span(0, small ? 4 : 3);
+      hero(M, labelY, f.label + ' 목표 달성률', pctText(f.rate), '%', .26, leftW);
+      const py1 = by1 - 30;
+      const subs = [['목표 ' + fmt(f.target) + unit + ' 중 ' + fmt(f.actual) + unit, 'ink']];
+      if (f.actual < f.target) subs.push(['목표까지 ' + fmt(f.target - f.actual) + unit + ' 부족', 'muted']);
+      if (metCount === rows.length - 1 && metCount > 0) subs.push(['나머지 ' + metCount + '개 지표는 목표 넘음', 'muted']);
+      evidence(M, py1, small ? subs.slice(0, 1) : subs, leftW);
+      
+      // 오른쪽 단: 지표별 진행 막대, 목표 100% 점선, 실적·목표 열
+      const cx0 = colX(5), cx1 = w - M;
+      const head = text(cx0, labelY, data.chartTitle || '', T, 800, 'ink');
+      text(cx0 + head.getComputedTextLength() + T * .5, labelY, '단위 %, ' + unit, T, 400, 'muted');
+      const maxRate = Math.max(...rows.map(r => r.rate));
+      const xMax = Math.max(120, Math.ceil(maxRate / 20) * 20);
+      const xStep = small ? 40 : 20;
+      const labW = Math.max(...rows.map(r => measure(r.label, T, 800))) + T * 1.4;
+      const valCol = small ? 0 : Math.max(...rows.map(r => measure(fmt(r.actual) + ' / ' + fmt(r.target), T, 800))) + T * 2;
+      const endRoom = measure('120%', T, 800) + T * .8;
+      const px0 = cx0 + labW, px1 = cx1 - valCol - endRoom;
+      const sx = v => px0 + Math.min(v, xMax) / xMax * (px1 - px0);
+      const n = rows.length;
+      const rowsTop = labelY + (small ? 56 : 84);
+      const rowH = Math.min(small ? 46 : 84, (py1 - rowsTop) / n);
+      const hy = py1 - n * rowH;
+      
+      // 머리 줄과 눈금
+      text(cx0, hy - 10, '지표', T, 400, 'muted');
+      if (!small) text(cx1, hy - 10, '실적 / 목표', T, 400, 'muted', {anchor:'end'});
+      line(cx0, hy, cx1, hy, 'ink', 1);
+      for (let v = 0; v <= xMax + 1e-9; v += xStep) {
+        if (v > 0 && v !== 100) line(sx(v), hy, sx(v), py1, 'hair', 1);
+        line(sx(v), py1, sx(v), py1 + 5, 'ink', 1);
+        text(sx(v), py1 + (small ? 26 : 24), fmt(v) + (v === xMax ? '%' : ''), T, 400, 'muted', {anchor:v === 0 ? 'start' : 'middle'});
+      }
+      
+      const bh = Math.max(small ? 16 : 18, rowH * .38);
+      rows.forEach((r, i) => {
+        const focus = i === fi;
+        const y0 = hy + i * rowH, cy = y0 + rowH / 2;
+        text(cx0, cy + T * .36, r.label, T, focus ? 800 : 400, 'ink', {max:labW - T * .6});
+        box(px0, cy - bh / 2, sx(r.rate) - px0, bh, focus ? 'accent' : 'hair');
+        text(sx(r.rate) + T * .5, cy + T * .36, pctText(r.rate) + '%', T, focus ? 800 : 400, 'ink');
+        if (!small) text(cx1, cy + T * .36, fmt(r.actual) + ' / ' + fmt(r.target), T, focus ? 800 : 400, 'ink', {anchor:'end'});
+        if (i < n - 1) line(cx0, y0 + rowH, cx1, y0 + rowH, 'hair', 1);
+      });
+      line(px0, hy, px0, py1, 'ink', 1);
+      line(cx0, py1, cx1, py1, 'ink', 1);
+      // 목표선
+      const tx = sx(100);
+      line(tx, hy - (small ? 26 : 30), tx, py1, 'ink', 1, '4 3');
+      text(tx + 6, hy - (small ? 14 : 18), '목표 100%', T, 800, 'ink');
+    })();
+
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

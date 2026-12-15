@@ -1,0 +1,36 @@
+{
+  "slug": "block-target-fill",
+  "id": "P018",
+  "ko": "달성률 숫자와 목표선이 있는 분기 진행 막대",
+  "en": "Attainment figure with target line on a staged progress bar",
+  "kind": "불릿",
+  "answers": [
+    "단일 수치",
+    "편차"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조",
+    "기준선",
+    "직접 라벨"
+  ],
+  "shape": "single",
+  "domain": "sales",
+  "focus_device": "위 줄의 달성률 숫자와 아래 진행 막대의 채운 분기 칸, 목표선",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,unit,target:{label,value},steps:[{label,value}] 1~4개,remainLabel?} · 양수, 누계는 steps 합",
+  "oneLiner": "달성률 숫자와 근거 줄을 위에 두고 아래 전체 폭 막대에 기간별 실적을 채워 쌓은 뒤 남은 양을 점선 칸, 목표를 세로선으로 표시한다.",
+  "useWhen": "값 하나가 목표에 얼마나 다가섰는지, 어느 기간에 얼마씩 쌓였고 얼마가 남았는지를 한 면에 보일 때",
+  "avoid": "기간 경과율과 나란히 보려면 block-progress-cover, 항목이 여럿이면 block-columns-share",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "편차,단일 수치",
+  "themes": []
+}

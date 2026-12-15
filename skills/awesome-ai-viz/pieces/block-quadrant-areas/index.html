@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바로 착수할 빠른 성과 과제는 넷 중 하나에 못 미침</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root {
+  --bg:#FAFAFA; --ink:#111111; --accent:#111111; --muted:#6B6B6B; --hair:#D9D9D9; --on-accent:#FFFFFF;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "프로젝트 / 과제 40개 효과와 난이도 분류",
+  "title": "바로 착수할 빠른 성과 과제는 넷 중 하나에 못 미침",
+  "note": "칸 넓이는 과제 수에 비례, 칸 너비는 난이도별 과제 수. 가상 프로젝트 예시 데이터",
+  "unit": "개",
+  "chartTitle": "효과와 난이도로 나눈 과제",
+  "axes": {
+    "x": {"name": "난이도", "lo": "쉬움", "hi": "어려움"},
+    "y": {"name": "효과", "lo": "작음", "hi": "큼"}
+  },
+  "cells": [
+    {"label": "빠른 성과", "x": "lo", "y": "hi", "value": 9, "focus": true},
+    {"label": "장기 과제", "x": "hi", "y": "hi", "value": 12},
+    {"label": "소소한 개선", "x": "lo", "y": "lo", "value": 13},
+    {"label": "보류 후보", "x": "hi", "y": "lo", "value": 6}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const fmt = (v, d = 0) => (+v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const pctText = v => (Math.abs(v - Math.round(v)) < .05 ? fmt(Math.round(v)) : fmt(v, 1));
+
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function line(x1, y1, x2, y2, color, width = 1, dash) {
+    const a = {x1, y1, x2, y2, stroke:'var(--' + color + ')', 'stroke-width':width, 'shape-rendering':'crispEdges'};
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('line', a);
+  }
+  function text(x, y, content, size, weight, color, opt = {}) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (opt.anchor) node.setAttribute('text-anchor', opt.anchor);
+    if (opt.spacing) node.style.letterSpacing = opt.spacing;
+    node.textContent = content;
+    if (opt.max) {
+      const measured = node.getComputedTextLength();
+      if (measured > opt.max) node.setAttribute('font-size', size * opt.max / measured);
+    }
+    return node;
+  }
+  function measure(content, size, weight) {
+    const node = text(0, -999, content, size, weight, 'ink');
+    const width = node.getComputedTextLength();
+    node.remove();
+    return width;
+  }
+  // 어절 단위 줄바꿈, 마지막 줄 고아 어절 방지
+  function wrap(content, size, weight, max) {
+    const words = String(content).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word;
+      if (current && measure(next, size, weight) > max) { lines.push(current); current = word; }
+      else current = next;
+    }
+    if (current) lines.push(current);
+    if (lines.length > 1 && lines[lines.length - 1].split(' ').length === 1) {
+      const prev = lines[lines.length - 2].split(' ');
+      if (prev.length > 1) { lines[lines.length - 1] = prev.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = prev.join(' '); }
+    }
+    return lines;
+  }
+
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 12단 격자
+    const M = small ? 32 : 64, G = small ? 16 : 24;
+    const colW = (w - 2 * M - 11 * G) / 12;
+    const colX = i => M + i * (colW + G);
+    const span = (a, b) => colX(b) + colW - colX(a);
+    // 글자 크기 3단: 숫자, 제목, 본문
+    const T = small ? 19 : 15;
+    const H2 = small ? 32 : 40;
+
+    let by0, by1;
+    if (!bare) {
+      line(M, small ? 22 : 36, w - M, small ? 22 : 36, 'ink', 2);
+      const kickerY = (small ? 22 : 36) + (small ? 32 : 30);
+      text(M, kickerY, String(data.kicker || '').replace(/\s+/g, ' '), T, 400, 'muted');
+      const lines = wrap(data.title, H2, 800, span(0, small ? 11 : 8));
+      let y = kickerY + (small ? 12 : 14) + H2 * .9;
+      lines.forEach((ln, i) => { text(M, y + i * H2 * 1.28, ln, H2, 800, 'ink', {spacing:'-.03em', max:w - 2 * M}); });
+      y += (lines.length - 1) * H2 * 1.28;
+      by0 = y + (small ? 40 : 58);
+      const footY = h - (small ? 46 : 58);
+      line(M, footY, w - M, footY, 'hair', 1);
+      text(M, footY + (small ? 28 : 30), data.note, T, 400, 'muted', {max:w - 2 * M});
+      by1 = footY - (small ? 24 : 34);
+    } else {
+      by0 = small ? 24 : 40;
+      by1 = h - (small ? 20 : 32);
+    }
+
+
+    const cells = (data.cells || []).filter(c => c && +c.value >= 0);
+    const unit = data.unit || '';
+    const ax = data.axes || {x:{}, y:{}};
+    const get = (x, y) => cells.find(c => c.x === x && c.y === y) || {label:'', value:0};
+    const total = cells.reduce((s, c) => s + +c.value, 0) || 1;
+    const focus = cells.find(c => c.focus) || cells[0] || {label:'', value:0};
+    const share = 100 * focus.value / total;
+    const baseY = by1 - (small ? 26 : 30);
+
+    // 왼쪽 단: 숫자
+    const leftEnd = small ? 4 : 3;
+    const leftW = span(0, leftEnd);
+    const labelY = by0 + T * .8;
+    text(M, labelY, focus.label + ' 과제, 전체 ' + fmt(total) + unit + ' 중', T, 400, 'muted', {max:leftW});
+    let D = Math.min(h * (small ? .2 : .26), 200);
+    const valueText = fmt(focus.value);
+    const unitW = measure(unit, H2, 400) + H2 * .2;
+    const valW = measure(valueText, D, 800) * .97;
+    if (valW + unitW > leftW) D = D * (leftW - unitW) / valW;
+    const numY = labelY + (small ? 14 : 18) + D * .74;
+    const num = text(M - D * .04, numY, valueText, D, 800, 'ink', {spacing:'-.04em'});
+    text(M - D * .04 + num.getComputedTextLength() + H2 * .2, numY, unit, H2, 400, 'ink');
+    // 숫자 아래 근거 두 줄: 그림 축 기준선에 맞춤
+    const sameRow = cells.filter(c => c.y === focus.y);
+    const rowSum = sameRow.reduce((s, c) => s + +c.value, 0);
+    const subs = [['전체의 ' + pctText(share) + '%, 4분의 1은 ' + fmt(total / 4, total % 4 ? 1 : 0) + unit, 'ink']];
+    if (sameRow.length > 1) subs.push([(ax.y.name || '') + ' ' + (ax.y[focus.y] || '') + ' 과제 ' + fmt(rowSum) + unit + ' 중 ' + fmt(focus.value) + unit, 'muted']);
+    subs.forEach(([s, c], i) => text(M, baseY - (subs.length - 1 - i) * T * 1.6, s, T, 400, c, {max:leftW}));
+
+    // 오른쪽 단: 칸 넓이 = 과제 수인 2×2 (열 너비 = 난이도별 합, 열 안 높이 = 효과 비중)
+    const cx0 = colX(5), cx1 = w - M;
+    const head = text(cx0, labelY, data.chartTitle || '', T, 800, 'ink');
+    text(cx0 + head.getComputedTextLength() + T * .5, labelY, '단위 ' + unit, T, 400, 'muted');
+    const yNames = [(ax.y.name || '') + ' ' + (ax.y.hi || ''), (ax.y.name || '') + ' ' + (ax.y.lo || '')];
+    const yLabW = Math.max(...yNames.map(s => measure(s, T, 400))) + T;
+    const mx0 = cx0 + yLabW, mx1 = cx1;
+    const colTop = labelY + (small ? 40 : 52);
+    const my0 = colTop + (small ? 14 : 18), my1 = baseY;
+    const lo = ['hi', 'lo'].map(y => get('lo', y)), hi = ['hi', 'lo'].map(y => get('hi', y));
+    const loSum = +lo[0].value + +lo[1].value, hiSum = +hi[0].value + +hi[1].value;
+    const sx = v => mx0 + v / total * (mx1 - mx0);
+    const splitX = sx(loSum);
+    // 열 머리
+    [[mx0, ax.x.lo, loSum], [splitX, ax.x.hi, hiSum]].forEach(([x, name, sum], i) => {
+      const t = (small ? '' : (ax.x.name || '') + ' ') + (name || '') + ' ' + fmt(sum) + unit;
+      text(x + (i ? 8 : 0), colTop, t, T, 400, 'muted', {max:(i ? mx1 - splitX : splitX - mx0) - 12});
+    });
+    // 행 이름
+    text(cx0, my0 + T * .9, yNames[0], T, 400, 'muted');
+    text(cx0, my1 - 6, yNames[1], T, 400, 'muted');
+
+    const pad = small ? 8 : 12;
+    [[lo, mx0, splitX, loSum], [hi, splitX, mx1, hiSum]].forEach(([col, x0, x1, sum]) => {
+      const midY = my0 + (sum ? +col[0].value / sum : .5) * (my1 - my0);
+      [[col[0], my0, midY], [col[1], midY, my1]].forEach(([c, y0, y1]) => {
+        const isF = c === focus;
+        element('rect', {x:x0 + .5, y:y0 + .5, width:Math.max(0, x1 - x0 - 1), height:Math.max(0, y1 - y0 - 1), fill:isF ? 'var(--accent)' : 'none', stroke:'var(--ink)', 'stroke-width':1, 'shape-rendering':'crispEdges'});
+        if (x1 - x0 >= T * 3) {
+          const color = isF ? 'on-accent' : 'ink';
+          const two = y1 - y0 >= T * 2.2 + pad * 2;
+          const p2 = two ? pad : Math.max(3, (y1 - y0 - T) / 2);
+          if (y1 - y0 >= T * 1.4) text(x0 + pad, y0 + p2 + T * .8, c.label + (two ? '' : ' ' + fmt(c.value) + unit), T, isF ? 800 : 400, color, {max:x1 - x0 - pad * 2});
+          if (two) text(x0 + pad, y0 + pad + T * 2.2, fmt(c.value) + unit, T, 400, isF ? 'on-accent' : 'muted');
+        }
+      });
+    });
+
+    // 축: 과제 수 눈금
+    const tStep = total > 60 ? 20 : 10;
+    for (let v = 0; v <= total + 1e-9; v += tStep) {
+      line(sx(v), my1, sx(v), my1 + 5, 'ink', 1);
+      if (Math.abs(sx(v) - splitX) < T * 1.6 && v !== 0) continue;
+      text(sx(v), my1 + (small ? 26 : 24), fmt(v), T, 400, 'muted', {anchor:v === 0 ? 'start' : Math.abs(v - total) < 1e-9 ? 'end' : 'middle'});
+    }
+    line(splitX, my1, splitX, my1 + 5, 'ink', 1);
+    if (total % tStep) text(mx1, my1 + (small ? 26 : 24), fmt(total), T, 400, 'muted', {anchor:'end'});
+
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>

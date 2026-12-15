@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-marketing-channels",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "구독 앱 마케팅팀 월간 유입·전환 대시보드",
+  "en": "Subscription app marketing monthly acquisition dashboard",
+  "oneLiner": "가상 구독 앱 마케팅팀의 2026년 11월 채널 성과 화면. 머리에 결론 제목, 기준 기간·데이터 기준·갱신 시각·귀속 기준, 드롭다운 필터 6개를 두고, 광고비에서 설치·가입·체험·유료 구독·CAC까지 단계 순 숫자 줄(예산·목표·전월·작년 대비), 전체와 채널 5개의 월 CAC 작은 그림 여러 개(한 축척, 목표 점선, 작년 눈금), 광고비 몫 대 유료 고객 몫 기울기 그림, 채널별 광고비·유입·전환·CAC 실무 표를 흑백으로 놓음. 목표 초과와 몫 손실은 검정·▲, 나머지는 회색. ?theme=blue 면 숏폼 광고 선 1곳만 블루.",
+  "theme": "mono",
+  "uses": {
+    "pieces": [],
+    "layouts": [],
+    "recipes": []
+  }
+}

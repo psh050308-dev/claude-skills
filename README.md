@@ -42,3 +42,4 @@ To pick up upstream changes, reinstall from the source repository and copy the s
 | ui-taste | [uizze.sh](https://uizze.sh/.well-known/skills/index.json) v0.3.0 (Apache-2.0, NOTICE included; adapted from impeccable) |
 | humanizer | [ClawHub: biostartechnology/humanizer](https://clawhub.ai/biostartechnology/skills/humanizer) v1.0.0 (no license file shipped) |
 | skill-vetter | [ClawHub: spclaudehome/skill-vetter](https://clawhub.ai/spclaudehome/skills/skill-vetter) v1.0.0 (no license file shipped) |
+| awesome-ai-viz | [gongnyang/awesome-ai-infographics](https://github.com/gongnyang/awesome-ai-infographics) (MIT). The `site/` gallery folder is left out |

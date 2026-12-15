@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-finance-budget",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "제조사 재무팀 월 예산 집행 대시보드",
+  "en": "Manufacturer finance team monthly budget execution dashboard",
+  "oneLiner": "가상 자동차 부품 제조사 재무팀의 11월 비용 예산 통제 화면. 머리에 결론 제목, 갱신 시각·원장 마감·예산 버전·통화 단위, 드롭다운 필터 6개를 두고, 당월·누계·연간 숫자 줄(실적·예산·차이·집행률), 월별 실적 채움과 예산 윤곽과 12월 전망 빗금 막대 아래 같은 x축 차이 막대, 계정별 누계 차이 다리 그림, 비용센터 7곳의 당월·누계·연간 실무 표를 흑백으로 놓음. 예산 초과는 검정 채움과 +, 예산 이내는 회색과 −. ?theme=blue 면 당월 실적 막대 1곳만 블루.",
+  "theme": "mono",
+  "uses": {
+    "pieces": [],
+    "layouts": [],
+    "recipes": []
+  }
+}
